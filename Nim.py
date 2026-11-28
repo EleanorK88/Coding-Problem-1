@@ -7,6 +7,22 @@ def startGame(sticks, start):
     nimTurn(sticks, start)
 
 def nimTurn(sticks, playerTurn):
+    if(sticks == 1): #the player whose turn it is will draw the last stick and win
+        print("There is one stick left.")
+        if(playerTurn == 1):
+            print("You win! Congratulations.")
+        if(playerTurn == 0):
+            print("You lose! Try again.")
+        return
+
+    if(sticks == 0): #the last player to move, drew the last stick and won
+        print("There are no sticks left.")
+        if(playerTurn == 1):
+            print("You lose! Try again.")
+        if(playerTurn == 0):
+            print("You win! Congratulations.")
+        return
+        
     if(playerTurn == 1):
         print("Your turn, there are " + str(sticks) + " sticks.")
         taken = 0
@@ -22,6 +38,12 @@ def nimTurn(sticks, playerTurn):
         nimTurn(sticks - taken, 0) 
     if(playerTurn == 0): 
         print("It is the computer's turn. There are " + str(sticks) + " sticks.")
-
+        if(sticks % 3 == 0):
+            nimTurn(sticks - 1, 1)
+        if(sticks % 3 == 1):
+            nimTurn(sticks - 1, 1)
+        if(sticks % 3 == 2):
+            nimTurn(sticks - 2, 1)
+            
 if(__name__ == "__main__"):
     startGame(5, 1)
