@@ -1,7 +1,30 @@
-def startGame(sticks, start):
-    print("Starting game with " + str(sticks) + " sticks")
+def startGame():
+    print("Welcome to NIM. You and the computer will alternate removing 1 or 2 sticks from the pile. Whoever draws the last stick wins.")
+    sticks = 0
+    while(sticks <= 0):
+        sticks = input("How many sticks would you like to start with? Enter a positive integer.")
+        try:
+            sticks = int(sticks)
+        except:
+            print("Enter a positive integer.")
+
+    print("The game will start with " + str(sticks) + " sticks.")
+    startInput = 'x'
+    while(startInput != 'y' and startInput != 'n'):
+        startInput = input("Would you like to go first? Enter y or n.")
+        try:
+            startInput = chr(startInput)
+        except:
+            print("Enter y or n.")
+
+    if(startInput == 'y'):
+        start = 1
+    else:
+        start = 0
+
+    #print("Starting game with " + str(sticks) + " sticks")
     if(start == 1):
-        print("The player will start.")
+        print("You will start.")
     if(start == 0):
         print("The computer will start.")
     nimTurn(sticks, start)
@@ -46,4 +69,4 @@ def nimTurn(sticks, playerTurn):
             nimTurn(sticks - 2, 1)
             
 if(__name__ == "__main__"):
-    startGame(5, 1)
+    startGame()
