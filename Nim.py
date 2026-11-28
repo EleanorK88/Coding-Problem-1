@@ -7,15 +7,16 @@ def startGame():
             sticks = int(sticks)
         except:
             print("Enter a positive integer.")
+            sticks = 0
 
     print("The game will start with " + str(sticks) + " sticks.")
     startInput = 'x'
     while(startInput != 'y' and startInput != 'n'):
         startInput = input("Would you like to go first? Enter y or n.")
-        try:
-            startInput = chr(startInput)
-        except:
-            print("Enter y or n.")
+        #try:
+        #    startInput = chr(startInput)
+        #except:
+        #    print("Enter y or n.")
 
     if(startInput == 'y'):
         start = 1
@@ -69,4 +70,17 @@ def nimTurn(sticks, playerTurn):
             nimTurn(sticks - 2, 1)
             
 if(__name__ == "__main__"):
-    startGame()
+    while(True):
+        startGame()
+
+        cont = 'x'
+        while(cont != 'y' and cont != 'n'):
+            cont = input("Would you like to play again? Enter y or n?")
+            #try:
+            #    cont = chr(cont)
+            #except:
+            #    print("Enter y or n.")
+        if(cont == 'n'):
+            break
+    #print("end.")
+            
