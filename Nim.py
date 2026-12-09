@@ -1,3 +1,8 @@
+import random
+
+results = [["Sticks", "First Turn", "Winner"]]; #track overall results
+currentGame = []; #track current game 
+
 '''
     Starts the game of NIM
     No paramaters, user input is used 
@@ -14,6 +19,9 @@ def startGame():
             print("Enter a positive integer.")
             sticks = 0
 
+    global currentGame
+    currentGame.append(sticks)
+
     print("The game will start with " + str(sticks) + " sticks.")
     startInput = 'x' 
     while(startInput != 'y' and startInput != 'n'): #get user input for who goes first
@@ -21,13 +29,13 @@ def startGame():
 
     if(startInput == 'y'): #convert y/n to 1/0 
         start = 1
+        currentGame.append("Player")
+        print("You will start.")
     else:
         start = 0
-
-    if(start == 1):
-        print("You will start.")
-    if(start == 0):
+        currentGame.append("Computer")
         print("The computer will start.")
+        
 
     nimTurn(sticks, start) #first game method call
 
@@ -38,26 +46,39 @@ def startGame():
     No return values, results are printed to the terminal
 '''
 def nimTurn(sticks, playerTurn):
+    global currentGame
+    global results
+    
     if(sticks == 1): #the player whose turn it is will draw the last stick and win
         print("There is one stick left.")
         if(playerTurn == 1):
             print("You win! Congratulations.")
+            currentGame.append("Player")
         if(playerTurn == 0):
             print("You lose! Try again.")
+            currentGame.append("Computer")
+
+        results.append(currentGame) #add result of this game to results
+        currentGame = [] #clear game tracker for next game
         return #exit method
 
     if(sticks == 0): #the last player to move, drew the last stick and won
         print("There are no sticks left.")
         if(playerTurn == 1):
             print("You lose! Try again.")
+            currentGame.append("Computer")
         if(playerTurn == 0):
             print("You win! Congratulations.")
+            currentGame.append("Player")
+
+        results.append(currentGame) #add result of this game to results 
+        currentGame = [] #clear game tracker for next game
         return #exit method
         
     if(playerTurn == 1): #player turn
         print("Your turn, there are " + str(sticks) + " sticks.")
         taken = 0
-        while(taken != 1 and taken != 2):
+        while(taken != 1 and taken != 2): #get player input, keep trying until it is valid
             taken = input("How many sticks would you like to draw? Enter 1 or 2?")
             try: 
                 taken = int(taken)
@@ -67,22 +88,28 @@ def nimTurn(sticks, playerTurn):
 
     if(playerTurn == 0): #computer turn
         print("It is the computer's turn. There are " + str(sticks) + " sticks.")
-        if(sticks % 3 == 0): #the computer can't win. default to one stick
-            taken = 1
+        if(sticks % 3 == 0): #the computer can't win
+            if(sticks == 3): #don't take 2 sticks if there are only three left 
+                taken = 1
+            else: #otherwise, randomly take one or 2
+                taken = random.randint(1,2) 
         if(sticks % 3 == 1): #take one stick so player has a multiple of three
             taken = 1
-        if(sticks % 3 == 2): #take two sticks so player has a multiple of four
+        if(sticks % 3 == 2): #take two sticks so player has a multiple of three
             taken = 2
 
         print("The computer took " + str(taken) + " stick(s).")
         nimTurn(sticks - taken, 1) #recursive call
             
 if(__name__ == "__main__"):
-    while(True):
+    while(True): #play games until 'n' input 
         startGame()
 
         cont = 'x'
         while(cont != 'y' and cont != 'n'):
             cont = input("Would you like to play again? Enter y or n?")
         if(cont == 'n'):
-            break            
+            break   
+
+    print("Results:")
+    print(*results, sep="\n") #print results, formatted with each game on it's own line
